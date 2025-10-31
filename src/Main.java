@@ -1,4 +1,6 @@
+import br.com.dio.desafio.dominio.Bootcamp;
 import br.com.dio.desafio.dominio.Curso;
+import br.com.dio.desafio.dominio.Dev;
 import br.com.dio.desafio.dominio.Mentoria;
 
 import java.time.LocalDate;
@@ -13,14 +15,45 @@ public class Main {
         curso1.setDescricao("Aprendizado na linguagem Python");
         curso1.setCargaHoraria(45);
 
+        Curso curso2 = new Curso();
+        curso2.setTitulo("Curso Java");
+        curso2.setDescricao("Aprendizado na linguagem Java");
+        curso2.setCargaHoraria(45);
+
+
+        Mentoria mentoria = new Mentoria();
+        mentoria.setDescricao("metoria udemi");
+        mentoria.setData(LocalDate.now());
+
+
         System.out.println(curso1);
 
 
-        Mentoria mentoria1 = new Mentoria();
-        mentoria1.setDescricao("Orientação metodica");
-        mentoria1.setTitulo("Orientação");
-        mentoria1.setData(LocalDate.now());
+        Bootcamp bootcamp = new Bootcamp();
+        bootcamp.setNome("Java Development");
+        bootcamp.setDescricao("Descrição Bootcamp java");
+        bootcamp.getConteudos().add(curso1);
+        bootcamp.getConteudos().add(curso2);
+        bootcamp.getConteudos().add(mentoria);
 
-        System.out.println(mentoria1);
+        Dev devCarlos = new Dev();
+        devCarlos.setNome("Carlos Arruda");
+        devCarlos.inscreverBootcamp(bootcamp);
+        devCarlos.progredir();
+        System.out.println("------");
+        System.out.println("Conteudos inscritos: " + devCarlos.getConteudosInscritos());
+        System.out.println("Conteudos concluidos: " + devCarlos.getConteudosConcluidos());
+        System.out.println("XP: " + devCarlos.calcularTotalXP());
+
+        Dev devJoao = new Dev();
+        devJoao.setNome("João");
+        devJoao.inscreverBootcamp(bootcamp);
+        System.out.println("Conteudos inscritos: " + devJoao.getConteudosInscritos());
+        devJoao.progredir();
+        System.out.println("------");
+        System.out.println("Conteudos concluidos: " + devJoao.getConteudosConcluidos());
+        System.out.println("XP: " + devJoao.calcularTotalXP());
+
+
     }
 }
